@@ -1,0 +1,219 @@
+/* ==========================================================================
+ * Abolfazl Hashemi — Purdue ECE · MINDS Group
+ * Per-Tab Muted Color Worlds (Option 1), Glassmorphism & Portrait Physics
+ * ========================================================================== */
+
+:root,
+[data-theme="home"] {
+  /* Warm Architectural Graphite — Nonconvex Optimization & Monochrome Portrait */
+  --theme-bg: #17181C;
+  --theme-bg-rgb: 23, 24, 28;
+  --theme-card: rgba(23, 24, 29, 0.58);
+  --theme-card-hover: rgba(31, 33, 40, 0.70);
+  --theme-glow: radial-gradient(ellipse 75% 65% at 68% 48%, rgba(102, 88, 66, 0.24) 0%, rgba(23, 24, 28, 0) 72%);
+}
+
+[data-theme="news"] {
+  /* Deep Forest / Pine Slate — GMM Sampling Flow */
+  --theme-bg: #0B1C1A;
+  --theme-bg-rgb: 11, 28, 26;
+  --theme-card: rgba(10, 26, 24, 0.56);
+  --theme-card-hover: rgba(15, 38, 35, 0.68);
+  --theme-glow: radial-gradient(ellipse 75% 65% at 68% 46%, rgba(24, 92, 84, 0.30) 0%, rgba(11, 28, 26, 0) 72%);
+}
+
+[data-theme="minds"] {
+  /* Deep Midnight Navy — MINDS Network Logo */
+  --theme-bg: #0B1426;
+  --theme-bg-rgb: 11, 20, 38;
+  --theme-card: rgba(11, 20, 38, 0.56);
+  --theme-card-hover: rgba(16, 29, 54, 0.68);
+  --theme-glow: radial-gradient(ellipse 75% 65% at 66% 48%, rgba(37, 74, 148, 0.30) 0%, rgba(11, 20, 38, 0) 72%);
+}
+
+[data-theme="teaching"] {
+  /* Deep Steel Indigo — Topographic Contour Waves */
+  --theme-bg: #111827;
+  --theme-bg-rgb: 17, 24, 39;
+  --theme-card: rgba(17, 24, 39, 0.56);
+  --theme-card-hover: rgba(24, 34, 54, 0.68);
+  --theme-glow: radial-gradient(ellipse 75% 65% at 66% 48%, rgba(56, 76, 128, 0.28) 0%, rgba(17, 24, 39, 0) 72%);
+}
+
+[data-theme="contact"] {
+  /* Deep Oxblood / Burgundy Slate — Nonconvex Markov Game */
+  --theme-bg: #1D0D13;
+  --theme-bg-rgb: 29, 13, 19;
+  --theme-card: rgba(29, 13, 19, 0.58);
+  --theme-card-hover: rgba(44, 20, 29, 0.70);
+  --theme-glow: radial-gradient(ellipse 75% 65% at 62% 48%, rgba(110, 32, 54, 0.32) 0%, rgba(29, 13, 19, 0) 72%);
+}
+
+html, body {
+  background-color: var(--theme-bg);
+  color: #FAFAFA;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Persistent full-viewport canvas layer */
+#bg-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.canvas-vignette {
+  background:
+    var(--theme-glow),
+    radial-gradient(
+      ellipse 70% 65% at 30% 45%,
+      rgba(var(--theme-bg-rgb), 0.42) 0%,
+      rgba(var(--theme-bg-rgb), 0.10) 60%,
+      rgba(var(--theme-bg-rgb), 0.52) 100%
+    );
+  transition: background 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-header {
+  background-color: rgba(var(--theme-bg-rgb), 0.78);
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-drawer {
+  background-color: rgba(var(--theme-bg-rgb), 0.96);
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-surface {
+  background-color: rgba(var(--theme-bg-rgb), 0.72);
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, color 200ms ease;
+}
+
+.theme-portrait-card {
+  background-color: rgba(var(--theme-bg-rgb), 0.92);
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-portrait-fade {
+  background: linear-gradient(
+    to top,
+    rgba(var(--theme-bg-rgb), 0.96) 0%,
+    rgba(var(--theme-bg-rgb), 0.22) 38%,
+    transparent 100%
+  );
+}
+
+/* Translucent frosted-glass cards so animations & color worlds stay clearly visible behind content */
+.glass-card {
+  background: var(--theme-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: border-color 220ms ease, background-color 500ms ease, transform 220ms ease;
+}
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: var(--theme-card-hover);
+}
+
+/* Tab panel smooth entrance */
+.tab-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-panel.is-active {
+  display: block;
+}
+.tab-panel.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Monochrome-to-color portrait styling */
+.portrait-img {
+  filter: grayscale(100%) contrast(1.06);
+  transition: filter 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portrait-card:hover .portrait-img {
+  filter: grayscale(0%) contrast(1.02);
+}
+
+/* Restrained 3D tilt container */
+.portrait-tilt {
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Subtle glass sheen on hover */
+.portrait-sheen {
+  background: linear-gradient(
+    125deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.10) 48%,
+    rgba(255, 255, 255, 0.02) 55%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 380ms ease;
+  pointer-events: none;
+}
+.portrait-card:hover .portrait-sheen {
+  opacity: 1;
+}
+
+/* Slow orbiting geometric contour ring */
+@keyframes slowOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.orbit-ring {
+  animation: slowOrbit 44s linear infinite;
+}
+
+/* Active nav tab underline */
+.nav-tab {
+  position: relative;
+  color: #A1A1AA;
+  transition: color 180ms ease;
+}
+.nav-tab:hover {
+  color: #FAFAFA;
+}
+.nav-tab[aria-selected="true"] {
+  color: #FAFAFA;
+}
+.nav-tab[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -21px;
+  height: 1.5px;
+  background: #F5B971;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
